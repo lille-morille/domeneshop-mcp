@@ -53,7 +53,7 @@ If you regenerate after editing `openapi.json` and the build fails inside `typif
 All capabilities are exposed as **tools** (no MCP resources). Tools are model-controlled, which matters because most clients (Claude Code included) don't auto-attach resources to context — the model can't read them on its own.
 
 `src/tool/`:
-- `list_domains`, `get_domain` — reads. Use `ApiClient::fetch_text` and forward upstream JSON verbatim.
+- `list_domains`, `get_domain`, `list_dns_records` — reads. Use `ApiClient::fetch_text` and forward upstream JSON verbatim.
 - `create_dns_record`, `update_dns_record`, `delete_dns_record` — writes via the typed `generated` client. They share `tool::dns::build_dns_record`, which maps a flat `Params` shape (with `record_type` + record-specific optional fields) onto the typed `DnsRecord` enum variants and validates required fields per record type. Update is a full replace, not a patch.
 
 ## Lint posture
